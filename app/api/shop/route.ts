@@ -18,6 +18,35 @@ const fail = (error: string, status = 400) => reply({ error }, status);
 const text = (v: unknown, length = 100) =>
   typeof v === "string" ? v.trim().slice(0, length) : "";
 const hash = (s: string) => createHash("sha256").update(s).digest();
+function receipt(order: Order) {
+  const {
+    id,
+    items,
+    destination,
+    status,
+    tracking,
+    amount,
+    paidAt,
+    refundedAt,
+    shipping,
+    names,
+    created,
+  } = order;
+  return {
+    id,
+    items,
+    destination,
+    status,
+    tracking,
+    amount,
+    paidAt,
+    refundedAt,
+    shipping,
+    names,
+    created,
+    payment: status === 1 && !paidAt && !refundedAt ? order.payment : "",
+  };
+}
 function storageError(error: unknown) {
   if (
     !(error instanceof Error) ||
@@ -100,6 +129,21 @@ async function handle(req: Request) {
   if (!body || typeof body.action !== "string") return fail("Invalid request");
   const { action } = body;
   const id = text(body.id);
+  if (action === "request" || action === "customer") {
+    const phone = text(body.phone, 24);
+    if (
+      phone &&
+      (!/^[+]?[0-9 ()-]+$/.test(phone) ||
+        !/^\d{7,15}$/.test(phone.replace(/\D/g, "")) ||
+        body.phone.trim().length > 24)
+    )
+      return fail("Invalid phone");
+  }
+  if (
+    action === "request" &&
+    (!body.items || typeof body.items !== "object" || Array.isArray(body.items))
+  )
+    return fail("Invalid basket");
   const db = database();
   try {
     if (throttled(db, req, action))
@@ -130,8 +174,7 @@ async function handle(req: Request) {
     if (action === "track") {
       const row = db.prepare("SELECT data FROM requests WHERE id=?").get(id);
       if (!row) return fail("Unknown reference", 404);
-      const { customer, allocated, ...record } = JSON.parse(row.data);
-      return reply(record);
+      return reply(receipt(JSON.parse(row.data)));
     }
     let encoded = "";
     if (action === "product" && body.upload) {
@@ -176,12 +219,12 @@ async function handle(req: Request) {
         return fail("Invalid request");
       if (order) {
         if (
-          JSON.stringify(order.items) !== JSON.stringify(items) ||
+          Object.keys(order.items).length !== Object.keys(items).length ||
+          Object.entries(items).some(([key, n]) => order.items[key] !== n) ||
           order.destination !== destination
         )
           return fail("Conflict", 409);
-        const { customer, allocated, ...record } = order;
-        return reply(record);
+        return reply(receipt(order));
       }
       if (
         products.some(
@@ -225,7 +268,18 @@ async function handle(req: Request) {
       return fail("Data changed. Refresh before saving.", 409);
     const name = { en: text(body.en), ml: text(body.ml) || text(body.en) };
     const entityId = id || randomUUID();
+    const kind = action === "delete" ? body.kind : action;
+    if (action === "delete" && !id) return fail("Missing record ID.");
+    if (
+      id &&
+      ((kind === "category" && !categories.some((c) => c.id === id)) ||
+        (kind === "customer" && !customers.some((c) => c.id === id)) ||
+        (kind === "product" && !products.some((p) => p.id === id)))
+    )
+      return fail("Record no longer exists.", 404);
     if (action === "product") {
+      if (typeof body.available !== "boolean")
+        return fail("Choose availability.");
       const old = products.find((p) => p.id === id);
       if (id && !old) return fail("Unknown product");
       const quantity =
@@ -355,9 +409,16 @@ async function handle(req: Request) {
         data.customers = customers.filter((c) => c.id !== id);
       } else return fail("Invalid selection");
     } else if (action === "update" && order) {
-      const { status, amount, paid } = body;
-      const payment = text(body.payment, 500);
-      const customer = text(body.customer);
+      const { status, amount } = body;
+      if (
+        (body.paid !== undefined && typeof body.paid !== "boolean") ||
+        (body.refunded !== undefined && typeof body.refunded !== "boolean")
+      )
+        return fail("Invalid payment status.");
+      const paid = body.paid ?? !!order.paidAt;
+      const refunded = body.refunded ?? !!order.refundedAt;
+      const payment = text(body.payment ?? order.payment, 500);
+      const customer = text(body.customer ?? order.customer);
       if (
         !Number.isInteger(status) ||
         !statuses[status] ||
@@ -374,7 +435,7 @@ async function handle(req: Request) {
       const shipping = Number(body.shipping ?? order.shipping ?? 0);
       if (!Number.isSafeInteger(shipping) || shipping < 0 || shipping > amount)
         return fail("Shipping must be included in the total.");
-      if (body.refunded && (!order.paidAt || !paid))
+      if (refunded && (!order.paidAt || !paid))
         return fail("Only verified payments can be refunded.");
       const allocated = { ...order.allocated };
       // Only a first confirmation consumes stock. Reversal restores exactly the units taken.
@@ -415,14 +476,14 @@ async function handle(req: Request) {
         allocated,
         shipping,
         status,
-        refundedAt: body.refunded
+        refundedAt: refunded
           ? order.refundedAt || new Date().toISOString()
           : "",
         amount,
         paidAt: paid ? order.paidAt || new Date().toISOString() : "",
         customer,
         payment,
-        tracking: text(body.tracking),
+        tracking: text(body.tracking ?? order.tracking),
       };
       db.prepare("UPDATE requests SET data=? WHERE id=?").run(
         JSON.stringify(updated),
@@ -456,7 +517,11 @@ async function handle(req: Request) {
           db.prepare("DELETE FROM pictures WHERE id=?").run(row.id);
       }
     }
-    save(db, "customers", JSON.stringify(data.customers));
+    if (
+      action === "customer" ||
+      (action === "delete" && body.kind === "customer")
+    )
+      save(db, "customers", JSON.stringify(data.customers));
     commit(db);
     return reply(snapshot(db));
   } finally {

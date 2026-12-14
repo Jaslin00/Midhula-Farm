@@ -8,12 +8,14 @@ import { BoxIcon, Buy, useCopy } from "@/components/Shop";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { useShop } from "@/components/Shop";
 
-export default function Detail({ i }: { i: number }) {
+export default function Detail({ id }: { id: string }) {
   const { lang } = useT();
   const c = useCopy();
   const PRODUCTS = useShop().catalog.products;
+  const i = PRODUCTS.findIndex((p) => p.id === id);
   const p = PRODUCTS[i];
   useEffect(() => {
+    if (!p) return;
     try {
       const ids = JSON.parse(localStorage.getItem("mfh-history") || "[]");
       localStorage.setItem(
@@ -23,10 +25,16 @@ export default function Detail({ i }: { i: number }) {
         ),
       );
     } catch {}
-  }, [p.id]);
+  }, [p]);
   const productImage = (j: number) => PRODUCTS[j].images[0];
   const [photo, select] = useState(0);
   const view = useRef<HTMLDialogElement>(null);
+  if (!p)
+    return (
+      <main className="wrap pad">
+        <a href="">{c("Refresh product", "വീണ്ടും ശ്രമിക്കുക")}</a>
+      </main>
+    );
   return (
     <main className="detail">
       <div className="dark">

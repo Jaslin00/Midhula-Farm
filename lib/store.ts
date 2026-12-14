@@ -1,6 +1,7 @@
 import { PRODUCTS } from "@/data/products";
 import { Catalog, Customer, Order, productImage } from "./shop";
 import { createHash, randomUUID } from "node:crypto";
+import { cache } from "react";
 import { cookies } from "next/headers";
 export function database() {
   const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as {
@@ -74,7 +75,7 @@ export function catalog(db: DB): Catalog {
   }
   return data;
 }
-export function storefront() {
+export const storefront = cache(function storefront() {
   if (!process.env.SHOP_ADMIN_KEY) return defaults();
   const db = database();
   try {
@@ -82,7 +83,7 @@ export function storefront() {
   } finally {
     db.close();
   }
-}
+});
 export function snapshot(db: DB, requestId?: string) {
   const customers: Customer[] = JSON.parse(
     db.prepare("SELECT data FROM settings WHERE id='customers'").get()?.data ||

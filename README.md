@@ -43,3 +43,13 @@ Set BACKUP_DIR to a private directory outside the public tree. After the first d
 - Review the bilingual text with a Malayalam speaker. MALAYALAM.txt lists source locations.
 - Approve shipping areas, arrival guarantee, returns, cancellation, refund and privacy terms. The site presents guidance, not a binding guarantee.
 - Test a real device, a real courier route and a provider sandbox checkout before selling. The site does not send messages automatically.
+
+## v2 changes and verification
+
+This version is based on Midhula-Farm-Hut-Optimized.zip. The Tested archive was unavailable. Node 24 is required. The preview database is temporary. Store live data on a separate persistent volume.
+
+The product page now uses stable IDs and structured metadata. Basket quantities follow live availability. A stale or removed product cannot be submitted when the refreshed inventory is available. Tracking sends only the reference, and the tracking response suppresses payment links after payment or cancellation. The copy and forget buttons handle references stored in this browser. Forgetting a code does not delete an order. Take care on shared devices.
+
+The report calendar follows Asia/Kolkata regardless of the owner's device. Merchandise equals net receipts less shipping. The payment export uses ISO timestamps. Status-only edits preserve the payment and refund flags when omitted. A manual refund still requires confirmation with the payment provider.
+
+Run npm test after npm run build. The tests use a temporary database, verify media, retries, conflicting revisions, inventory deductions and reversals, payment visibility, refund retention, backup contents, rate limits and setup. The backup utility checks integrity and removes sessions and rate-limit history before publishing the completed file. Schedule and encrypt backups on the host. Test the live recovery process before selling.

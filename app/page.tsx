@@ -32,7 +32,7 @@ import { buildWhatsAppLink, getGeneralWhatsAppMessage } from "@/lib/whatsapp";
 const tags = ["all", "beginner", "colourful", "pair", "shrimp"] as const;
 
 export default function Page() {
-  const { lang, t } = useT();
+  const { lang } = useT();
   // ML: needs native review
   const copy = (en: string, ml: string) => (lang === "en" ? en : ml);
   const { stock, open, catalog } = useShop();
@@ -74,6 +74,11 @@ export default function Page() {
     (i) => categories.find((c) => c.id === PRODUCTS[i].categoryId)!.name[lang],
   );
   useEffect(() => {
+    if (
+      !("IntersectionObserver" in window) ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -85,7 +90,7 @@ export default function Page() {
       { threshold: 0.04 },
     );
     document.querySelectorAll(".pad").forEach((el) => {
-      if (el.getBoundingClientRect().top > window.innerHeight) {
+      if (el.id !== "home") {
         el.classList.add("reveal");
         observer.observe(el);
       }
@@ -138,10 +143,10 @@ export default function Page() {
   );
   const labels = [
     copy("All", "എല്ലാം"),
-    t.findYourFish.filterBeginner,
-    t.findYourFish.filterColourful,
-    t.findYourFish.filterPair,
-    t.findYourFish.filterShrimp,
+    copy("Beginner-Friendly", "തുടക്കക്കാർക്ക് അനുയോജ്യം"),
+    copy("High Colour & Show Grade", "നല്ല നിറമുള്ള ഷോ ഗ്രേഡ്"),
+    copy("Breeding Pairs & Trios", "ബ്രീഡിംഗ് ജോഡികൾ (Pairs)"),
+    copy("Shrimps & Invertebrates", "ചെമ്മീനുകളും ചെറുജീവികളും"),
   ];
   const filtered = PRODUCTS.map((p, i) => ({ ...p, i }))
     .filter(
@@ -186,6 +191,9 @@ export default function Page() {
   }
   return (
     <>
+      <a className="skip" href="#collection">
+        {copy("Skip to products", "ഉൽപ്പന്നങ്ങളിലേക്ക്")}
+      </a>
       <header className={scrolled ? "solid" : ""}>
         <div className="wrap bar">
           {logo}
@@ -276,7 +284,7 @@ export default function Page() {
             ))}
           </div>
         </section>
-        <section className="wrap pad" id="collection">
+        <section className="wrap pad" tabIndex={-1} id="collection">
           <h2>{copy("Find your fish", "ഇഷ്ടമുള്ള ഇനം കണ്ടെത്തൂ")}</h2>
           <div className="searchbar">
             <input

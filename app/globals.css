@@ -1529,3 +1529,53 @@ details[open] svg {
     padding-top: calc(69vw + 30px);
   }
 }
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  padding: 12px 20px;
+  background: white;
+  color: #082927;
+  transform: translateY(-160%);
+  z-index: 1000;
+  border-radius: 20px;
+}
+.skip:focus {
+  transform: none;
+}
+.stockHint {
+  display: block;
+  font-size: 13px;
+  color: #486269;
+}
+@media (min-width: 761px) {
+  .card img {
+    aspect-ratio: 10/7;
+    object-fit: cover;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band > div {
+    animation: none !important;
+  }
+}
+.refTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 10px 0;
+}
+.refTools code {
+  flex: 1 0 100%;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.drawer .refTools button {
+  background: #e3f3ec;
+  color: #134a3b;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}

@@ -1,5 +1,6 @@
 "use client";
 import {
+  useCallback,
   useState,
   useEffect,
   useRef,
@@ -109,6 +110,8 @@ export function Shop({
   const [items, setItems] = useState<Basket>({});
   const [ready, setReady] = useState(false);
   const [stock, setStock] = useState<StockMap>({});
+  const [synced, setSynced] = useState(false);
+  const sequence = useRef(0);
   const [enabled, enable] = useState(false);
   const [destination, setDestination] = useState("");
   const [order, setOrder] = useState<Order>();
@@ -116,21 +119,36 @@ export function Shop({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const key = useRef("");
+  const [copied, setCopied] = useState(false);
   const [submitted, submittedId] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const { lang } = useT();
   const c = useCopy();
-  async function refresh() {
-    try {
-      const response = await fetch("/api/shop", { cache: "no-store" });
-      if (!response.ok) return;
-      const data = await response.json();
-      setStock(data.stock);
-      enable(data.enabled);
-    } catch {
-      enable(false);
-    }
-  }
+  const refresh = useCallback(
+    async function refresh() {
+      const ticket = ++sequence.current;
+      try {
+        const response = await fetch("/api/shop", { cache: "no-store" });
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        if (ticket !== sequence.current) return;
+        setSynced(data.enabled);
+        const next: StockMap = { ...data.stock };
+        if (data.enabled)
+          for (const item of PRODUCTS)
+            if (!next[item.id])
+              next[item.id] = { available: false, quantity: 0, price: null };
+        setStock(next);
+        enable(data.enabled);
+      } catch {
+        if (ticket === sequence.current) {
+          setSynced(false);
+          enable(false);
+        }
+      }
+    },
+    [PRODUCTS],
+  );
   useEffect(() => {
     const init = window.setTimeout(() => {
       try {
@@ -151,12 +169,14 @@ export function Shop({
       setReady(true);
       refresh();
     }, 0);
+    window.addEventListener("pageshow", refresh);
     window.addEventListener("focus", refresh);
     return () => {
       clearTimeout(init);
+      window.removeEventListener("pageshow", refresh);
       window.removeEventListener("focus", refresh);
     };
-  }, [PRODUCTS]);
+  }, [PRODUCTS, refresh]);
   useEffect(() => {
     if (ready)
       try {
@@ -180,9 +200,15 @@ export function Shop({
   }
   const list = PRODUCTS.filter((p) => items[p.id]);
   const maxUnits = (p: Product) =>
-    Math.min(99, stock[p.id]?.quantity ?? p.quantity ?? 99);
+    Math.min(
+      99,
+      stock[p.id] ? (stock[p.id].quantity ?? 99) : (p.quantity ?? 99),
+    );
   const blocked = list.some(
-    (p) => !(stock[p.id]?.available ?? p.inStock) || items[p.id] > maxUnits(p),
+    (p) =>
+      (synced && !stock[p.id]) ||
+      !(stock[p.id]?.available ?? p.inStock) ||
+      items[p.id] > maxUnits(p),
   );
   const subtotal = list.reduce((sum: number | null, p) => {
     const price = stock[p.id] ? stock[p.id].price : p.price;
@@ -190,21 +216,42 @@ export function Shop({
   }, 0);
   async function submit(action: "track" | "request") {
     if (busy) return;
+    if (
+      (action === "request" &&
+        phone.trim() &&
+        !/^\+?[0-9 ()-]+$/.test(phone.trim())) ||
+      (action === "request" &&
+        phone.trim() &&
+        !/^\d{7,15}$/.test(phone.replace(/\D/g, "")))
+    ) {
+      setError(
+        c(
+          "Check the phone number or leave it blank.",
+          "ഫോൺ നമ്പർ പരിശോധിക്കുക അല്ലെങ്കിൽ ഒഴിവാക്കുക.",
+        ),
+      );
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      if (!key.current) key.current = crypto.randomUUID();
+      if (action === "request" && !key.current)
+        key.current = crypto.randomUUID();
       const response = await fetch("/api/shop", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action,
-          items,
-          destination,
-          name,
-          phone,
-          id: action === "track" ? code.trim() : key.current,
-        }),
+        body: JSON.stringify(
+          action === "track"
+            ? { action, id: code.trim() }
+            : {
+                action,
+                items,
+                destination,
+                name,
+                phone,
+                id: key.current,
+              },
+        ),
       });
       if (response.status === 503) {
         setError(
@@ -224,9 +271,32 @@ export function Shop({
         );
         return;
       }
+      if (response.status === 409) {
+        setError(
+          c(
+            "Stock changed. Review the available units before trying again.",
+            "ലഭ്യത മാറി. എണ്ണം പരിശോധിക്കുക.",
+          ),
+        );
+        refresh();
+        return;
+      }
+      if (response.status === 404) {
+        setError(
+          c(
+            "No request found. Check the reference code.",
+            "റഫറൻസ് നമ്പർ പരിശോധിക്കുക.",
+          ),
+        );
+        return;
+      }
       if (!response.ok) throw Error();
       const result = await response.json();
-      if (action === "request") submittedId(result.id);
+      if (action === "request") {
+        submittedId(result.id);
+        refresh();
+      }
+      setCopied(false);
       setOrder(result);
       setCode(result.id);
       try {
@@ -293,16 +363,27 @@ export function Shop({
             />
             <div>
               {p.name[lang]}
+              {synced &&
+                (!stock[p.id]?.available || stock[p.id]?.quantity != null) && (
+                  <small className="stockHint">
+                    {!stock[p.id]?.available
+                      ? c("Unavailable", "ലഭ്യമല്ല")
+                      : c("Available units", "ലഭ്യമായ എണ്ണം") +
+                        " · " +
+                        maxUnits(p)}
+                  </small>
+                )}
               <div className="qty">
                 <button
                   aria-label={c("Decrease", "കുറയ്ക്കുക")}
+                  disabled={busy}
                   onClick={() => change(p.id, items[p.id] - 1)}
                 >
                   <Minus size={16} />
                 </button>
                 {items[p.id]}
                 <button
-                  disabled={items[p.id] >= maxUnits(p)}
+                  disabled={busy || items[p.id] >= maxUnits(p)}
                   aria-label={c("Increase", "കൂട്ടുക")}
                   onClick={() => change(p.id, items[p.id] + 1)}
                 >
@@ -312,6 +393,7 @@ export function Shop({
             </div>
             <button
               aria-label={c("Remove", "ഒഴിവാക്കുക")}
+              disabled={busy}
               onClick={() => change(p.id, 0)}
             >
               <Trash2 size={18} />
@@ -322,6 +404,7 @@ export function Shop({
           <>
             <button
               className="underline"
+              disabled={busy}
               onClick={() => {
                 reset();
                 setItems({});
@@ -340,6 +423,7 @@ export function Shop({
             <label>
               {c("Delivery PIN or district", "പിൻകോഡ് അല്ലെങ്കിൽ ജില്ല")}
               <input
+                disabled={busy}
                 value={destination}
                 maxLength={80}
                 onChange={(e) => {
@@ -353,6 +437,8 @@ export function Shop({
                 <label>
                   {c("Name (optional)", "പേര് (ഐച്ഛികം)")}
                   <input
+                    disabled={busy}
+                    maxLength={100}
                     value={name}
                     autoComplete="name"
                     onChange={(e) => {
@@ -367,6 +453,8 @@ export function Shop({
                     "ഫോൺ നമ്പർ (ഐച്ഛികം)",
                   )}
                   <input
+                    disabled={busy}
+                    maxLength={24}
                     value={phone}
                     type="tel"
                     autoComplete="tel"
@@ -409,6 +497,8 @@ export function Shop({
               {c("Track a request", "അപേക്ഷയുടെ സ്ഥിതി")}
               <input
                 placeholder={c("Reference code", "റഫറൻസ് നമ്പർ")}
+                disabled={busy}
+                maxLength={36}
                 value={code}
                 onChange={(e) => {
                   setCode(e.target.value);
@@ -433,9 +523,53 @@ export function Shop({
               )}
             </strong>
             <br />
-            {order.id}
-            <br />
-            {order.tracking}
+            <div className="refTools">
+              <code>{order.id}</code>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(order.id);
+                    setCopied(true);
+                  } catch {
+                    setError(
+                      c(
+                        "Select the reference above and copy it.",
+                        "റഫറൻസ് തിരഞ്ഞെടുത്ത് പകർത്തുക.",
+                      ),
+                    );
+                  }
+                }}
+              >
+                {copied
+                  ? c("Copied", "പകർത്തി")
+                  : c("Copy reference", "റഫറൻസ് പകർത്തുക")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOrder(undefined);
+                  setCode("");
+                  setError("");
+                  try {
+                    localStorage.removeItem("farm_reference");
+                  } catch {}
+                }}
+              >
+                {c("Forget reference", "റഫറൻസ് നീക്കുക")}
+              </button>
+            </div>
+            {order.tracking && (
+              <div>
+                {c("Courier reference", "കൊറിയർ നമ്പർ")} · {order.tracking}
+              </div>
+            )}
+            {!!order.shipping && (
+              <small>
+                {c("Shipping included", "കൊറിയർ ചാർജ് ഉൾപ്പെടെ")} ₹
+                {order.shipping}
+              </small>
+            )}
             {order.amount ? (
               <div>
                 ₹{order.amount}{" "}
@@ -455,7 +589,10 @@ export function Shop({
               ))}
             {PRODUCTS.filter((p) => order.items[p.id]).map((p) => (
               <div key={p.id}>
-                {p.name[lang]} × {order.items[p.id]}
+                {lang === "en"
+                  ? order.names?.[p.id] || p.name.en
+                  : p.name[lang]}{" "}
+                × {order.items[p.id]}
               </div>
             ))}
             {order.payment && !order.paidAt && order.status === 1 && (

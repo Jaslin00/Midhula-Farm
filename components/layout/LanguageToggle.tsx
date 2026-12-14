@@ -9,12 +9,12 @@ interface LanguageToggleProps {
 }
 
 export function LanguageToggle({ className }: LanguageToggleProps) {
-  const { lang, setLang, t } = useT();
+  const { lang, setLang } = useT();
 
   return (
     <div
       role="group"
-      aria-label={t.nav.languageToggleLabel}
+      aria-label={lang === "ml" ? "ഭാഷ തിരഞ്ഞെടുക്കുക" : "Choose language"}
       className={cn(
         "inline-flex items-center p-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-bold text-brand-textLight select-none",
         className,

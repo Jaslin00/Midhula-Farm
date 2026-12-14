@@ -1,59 +1,110 @@
 Owner review required
-app/page.tsx:109 const order = copy("Order on WhatsApp", "വാട്സാപ്പിൽ ഓർഡർ ചെയ്യൂ");
-app/page.tsx:111 ["home", copy("Home", "ഹോം")],
-app/page.tsx:112 ["species", copy("Fish & Shrimp", "മത്സ്യങ്ങളും ചെമ്മീനും")],
-app/page.tsx:113 ["about", copy("About", "ഞങ്ങളെക്കുറിച്ച്")],
-app/page.tsx:114 ["contact", copy("Contact", "ബന്ധപ്പെടുക")],
-app/page.tsx:140 copy("All", "എല്ലാം"),
-app/page.tsx:199 aria-label={copy("Menu", "മെനു")}
-app/page.tsx:207 <dialog aria-label={copy("Menu", "മെനു")} ref={menu} className="mobile">
-app/page.tsx:209 aria-label={copy("Close", "അടയ്ക്കൂ")}
-app/page.tsx:224 {copy("Nooluvally, Thrissur, Kerala", "നൂലുവള്ളി, തൃശ്ശൂർ, കേരളം")}
-app/page.tsx:236 {copy("Browse Fish", "മത്സ്യങ്ങൾ കാണൂ")}
-app/page.tsx:249 {copy("Scroll to explore", "താഴേക്ക്")}
-app/page.tsx:266 <h2>{copy("Explore by species", "ഇനങ്ങൾ കാണൂ")}</h2>
-app/page.tsx:280 <h2>{copy("Find your fish", "ഇഷ്ടമുള്ള ഇനം കണ്ടെത്തൂ")}</h2>
-app/page.tsx:284 aria-label={copy("Search fish", "തിരയൂ")}
-app/page.tsx:287 "മത്സ്യങ്ങൾ തിരയൂ…",
-app/page.tsx:296 aria-label={copy("Sort", "ക്രമം")}
-app/page.tsx:300 <option value="">{copy("Featured", "തിരഞ്ഞെടുത്തവ")}</option>
-app/page.tsx:301 <option value="name">{copy("Name A–Z", "അക്ഷരക്രമം")}</option>
-app/page.tsx:303 <option value="price">{copy("Price ↑", "വില ↑")}</option>
-app/page.tsx:324 {copy("In stock", "ലഭ്യമാണ്")}
-app/page.tsx:330 {copy("Saved", "സൂക്ഷിച്ചവ")} · {saved.length}
-app/page.tsx:337 {copy("Recently viewed", "അടുത്തിടെ കണ്ടവ")}
-app/page.tsx:343 {copy("No matches · Reset filters", "ഫലമില്ല · വീണ്ടും തിരയുക")}
-app/page.tsx:365 aria-label={copy("Save ", "സൂക്ഷിക്കുക ") + p.name[lang]}
-app/page.tsx:381 ? copy("Show less", "ചുരുക്കുക")
-app/page.tsx:382 : copy("View all", "എല്ലാം കാണൂ")}
-app/page.tsx:389 "ചിത്രങ്ങൾ മാതൃക മാത്രം. ഓർഡർ ചെയ്യുന്നതിനു മുമ്പ് ഫോട്ടോയും ലഭ്യതയും ചോദിക്കൂ.",
-app/page.tsx:402 <h2>{copy("Our hatchery", "ഞങ്ങളുടെ ഫാം")}</h2>
-app/page.tsx:409 <h2>{copy("Packed with care", "കരുതലോടെ പാക്ക് ചെയ്യുന്നു")}</h2>
-app/page.tsx:417 copy("Selection", "തിരഞ്ഞെടുക്കൽ"),
-app/page.tsx:418 copy("Oxygen bag", "ഓക്സിജൻ ബാഗ്"),
-app/page.tsx:419 copy("Protective box", "സുരക്ഷിത പെട്ടി"),
-app/page.tsx:420 copy("Courier", "കൊറിയർ"),
-app/page.tsx:431 <h2>{copy("Aquarium gallery", "അക്വേറിയം ചിത്രങ്ങൾ")}</h2>
-app/page.tsx:453 aria-label={copy("Aquarium gallery", "അക്വേറിയം ചിത്രങ്ങൾ")}
-app/page.tsx:469 aria-label={copy("Previous", "മുൻപുള്ളത്")}
-app/page.tsx:476 aria-label={copy("Next", "അടുത്തത്")}
-app/page.tsx:482 aria-label={copy("Close", "അടയ്ക്കൂ")}
-app/page.tsx:493 <h2>{copy("Ready to order?", "ഓർഡർ ചെയ്യണോ?")}</h2>
-app/page.tsx:503 {copy("Ordering, delivery & privacy", "ഓർഡർ, ഡെലിവറി, സ്വകാര്യത")}
-app/page.tsx:508 "അപേക്ഷ നൽകിയാൽ സ്റ്റോക്ക് മാറ്റിവയ്ക്കില്ല. പണം നൽകും മുമ്പ് വിലയും കൊറിയർ വിവരങ്ങളും നിബന്ധനകളും ഉറപ്പാക്കുക. റദ്ദാക്കാനോ പണം തിരികെ ലഭിക്കാനോ റഫറൻസ് സഹിതം ബന്ധപ്പെടുക.",
-app/page.tsx:514 "ഭാഷയും ഇഷ്ടപ്പെട്ട ഇനങ്ങളും കണ്ടവയും ബോക്സും അവസാന റഫറൻസും ബ്രൗസറിൽ സൂക്ഷിക്കും. അപേക്ഷയിൽ നൽകിയ സ്ഥലവും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും ഫാം സൂക്ഷിക്കും. റഫറൻസ് സ്വകാര്യമായി വയ്ക്കുക. തിരുത്താനോ നീക്കാനോ ഫാമുമായി ബന്ധപ്പെടുക.",
-app/page.tsx:521 {copy("Track request", "അപേക്ഷയുടെ സ്ഥിതി")}
-app/page.tsx:529 <a href="#home" aria-label={copy("Top", "മുകളിൽ")}>
+app/page.tsx:114 const order = copy("Order on WhatsApp", "വാട്സാപ്പിൽ ഓർഡർ ചെയ്യൂ");
+app/page.tsx:116 ["home", copy("Home", "ഹോം")],
+app/page.tsx:117 ["species", copy("Fish & Shrimp", "മത്സ്യങ്ങളും ചെമ്മീനും")],
+app/page.tsx:118 ["about", copy("About", "ഞങ്ങളെക്കുറിച്ച്")],
+app/page.tsx:119 ["contact", copy("Contact", "ബന്ധപ്പെടുക")],
+app/page.tsx:145 copy("All", "എല്ലാം"),
+app/page.tsx:146 copy("Beginner-Friendly", "തുടക്കക്കാർക്ക് അനുയോജ്യം"),
+app/page.tsx:147 copy("High Colour & Show Grade", "നല്ല നിറമുള്ള ഷോ ഗ്രേഡ്"),
+app/page.tsx:148 copy("Breeding Pairs & Trios", "ബ്രീഡിംഗ് ജോഡികൾ (Pairs)"),
+app/page.tsx:149 copy("Shrimps & Invertebrates", "ചെമ്മീനുകളും ചെറുജീവികളും"),
+app/page.tsx:195 {copy("Skip to products", "ഉൽപ്പന്നങ്ങളിലേക്ക്")}
+app/page.tsx:207 aria-label={copy("Menu", "മെനു")}
+app/page.tsx:215 <dialog aria-label={copy("Menu", "മെനു")} ref={menu} className="mobile">
+app/page.tsx:217 aria-label={copy("Close", "അടയ്ക്കൂ")}
+app/page.tsx:232 {copy("Nooluvally, Thrissur, Kerala", "നൂലുവള്ളി, തൃശ്ശൂർ, കേരളം")}
+app/page.tsx:244 {copy("Browse Fish", "മത്സ്യങ്ങൾ കാണൂ")}
+app/page.tsx:257 {copy("Scroll to explore", "താഴേക്ക്")}
+app/page.tsx:274 <h2>{copy("Explore by species", "ഇനങ്ങൾ കാണൂ")}</h2>
+app/page.tsx:288 <h2>{copy("Find your fish", "ഇഷ്ടമുള്ള ഇനം കണ്ടെത്തൂ")}</h2>
+app/page.tsx:292 aria-label={copy("Search fish", "തിരയൂ")}
+app/page.tsx:295 "മത്സ്യങ്ങൾ തിരയൂ…",
+app/page.tsx:304 aria-label={copy("Sort", "ക്രമം")}
+app/page.tsx:308 <option value="">{copy("Featured", "തിരഞ്ഞെടുത്തവ")}</option>
+app/page.tsx:309 <option value="name">{copy("Name A–Z", "അക്ഷരക്രമം")}</option>
+app/page.tsx:311 <option value="price">{copy("Price ↑", "വില ↑")}</option>
+app/page.tsx:332 {copy("In stock", "ലഭ്യമാണ്")}
+app/page.tsx:338 {copy("Saved", "സൂക്ഷിച്ചവ")} · {saved.length}
+app/page.tsx:345 {copy("Recently viewed", "അടുത്തിടെ കണ്ടവ")}
+app/page.tsx:351 {copy("No matches · Reset filters", "ഫലമില്ല · വീണ്ടും തിരയുക")}
+app/page.tsx:373 aria-label={copy("Save ", "സൂക്ഷിക്കുക ") + p.name[lang]}
+app/page.tsx:389 ? copy("Show less", "ചുരുക്കുക")
+app/page.tsx:390 : copy("View all", "എല്ലാം കാണൂ")}
+app/page.tsx:397 "ചിത്രങ്ങൾ മാതൃക മാത്രം. ഓർഡർ ചെയ്യുന്നതിനു മുമ്പ് ഫോട്ടോയും ലഭ്യതയും ചോദിക്കൂ.",
+app/page.tsx:410 <h2>{copy("Our hatchery", "ഞങ്ങളുടെ ഫാം")}</h2>
+app/page.tsx:417 <h2>{copy("Packed with care", "കരുതലോടെ പാക്ക് ചെയ്യുന്നു")}</h2>
+app/page.tsx:425 copy("Selection", "തിരഞ്ഞെടുക്കൽ"),
+app/page.tsx:426 copy("Oxygen bag", "ഓക്സിജൻ ബാഗ്"),
+app/page.tsx:427 copy("Protective box", "സുരക്ഷിത പെട്ടി"),
+app/page.tsx:428 copy("Courier", "കൊറിയർ"),
+app/page.tsx:439 <h2>{copy("Aquarium gallery", "അക്വേറിയം ചിത്രങ്ങൾ")}</h2>
+app/page.tsx:461 aria-label={copy("Aquarium gallery", "അക്വേറിയം ചിത്രങ്ങൾ")}
+app/page.tsx:477 aria-label={copy("Previous", "മുൻപുള്ളത്")}
+app/page.tsx:484 aria-label={copy("Next", "അടുത്തത്")}
+app/page.tsx:490 aria-label={copy("Close", "അടയ്ക്കൂ")}
+app/page.tsx:501 <h2>{copy("Ready to order?", "ഓർഡർ ചെയ്യണോ?")}</h2>
+app/page.tsx:511 {copy("Ordering, delivery & privacy", "ഓർഡർ, ഡെലിവറി, സ്വകാര്യത")}
+app/page.tsx:516 "അപേക്ഷ നൽകിയാൽ സ്റ്റോക്ക് മാറ്റിവയ്ക്കില്ല. പണം നൽകും മുമ്പ് വിലയും കൊറിയർ വിവരങ്ങളും നിബന്ധനകളും ഉറപ്പാക്കുക. റദ്ദാക്കാനോ പണം തിരികെ ലഭിക്കാനോ റഫറൻസ് സഹിതം ബന്ധപ്പെടുക.",
+app/page.tsx:522 "ഭാഷയും ഇഷ്ടപ്പെട്ട ഇനങ്ങളും കണ്ടവയും ബോക്സും അവസാന റഫറൻസും ബ്രൗസറിൽ സൂക്ഷിക്കും. അപേക്ഷയിൽ നൽകിയ സ്ഥലവും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും ഫാം സൂക്ഷിക്കും. റഫറൻസ് സ്വകാര്യമായി വയ്ക്കുക. തിരുത്താനോ നീക്കാനോ ഫാമുമായി ബന്ധപ്പെടുക.",
+app/page.tsx:529 {copy("Track request", "അപേക്ഷയുടെ സ്ഥിതി")}
+app/page.tsx:537 <a href="#home" aria-label={copy("Top", "മുകളിൽ")}>
 app/admin/Editor.tsx:348 {lang === "en" ? "English" : "മലയാളം"}
-app/products/[slug]/Detail.tsx:34 <Link href="/#collection">← {c("Collection", "ശേഖരം")}</Link>
-app/products/[slug]/Detail.tsx:44 aria-label={c("Zoom photo", "ചിത്രം വലുതാക്കൂ")}
-app/products/[slug]/Detail.tsx:61 aria-label={c("Photo ", "ചിത്രം ") + (n + 1)}
-app/products/[slug]/Detail.tsx:81 aria-label={c("Close", "അടയ്ക്കൂ")}
-app/products/[slug]/Detail.tsx:91 "മാതൃകാ ചിത്രം · ഇപ്പോഴത്തെ ഫോട്ടോ ചോദിക്കൂ",
-app/products/[slug]/Detail.tsx:100 [c("Size", "വലിപ്പം"), p.size],
-app/products/[slug]/Detail.tsx:101 [c("Temperature", "താപനില"), p.temperature],
-app/products/[slug]/Detail.tsx:103 [c("Diet", "ആഹാരം"), p.diet?.[lang]],
-app/products/[slug]/Detail.tsx:117 <h2>{c("You may also like", "ഇതും നോക്കൂ")}</h2>
+app/products/[slug]/Detail.tsx:35 <a href="">{c("Refresh product", "വീണ്ടും ശ്രമിക്കുക")}</a>
+app/products/[slug]/Detail.tsx:42 <Link href="/#collection">← {c("Collection", "ശേഖരം")}</Link>
+app/products/[slug]/Detail.tsx:52 aria-label={c("Zoom photo", "ചിത്രം വലുതാക്കൂ")}
+app/products/[slug]/Detail.tsx:69 aria-label={c("Photo ", "ചിത്രം ") + (n + 1)}
+app/products/[slug]/Detail.tsx:89 aria-label={c("Close", "അടയ്ക്കൂ")}
+app/products/[slug]/Detail.tsx:99 "മാതൃകാ ചിത്രം · ഇപ്പോഴത്തെ ഫോട്ടോ ചോദിക്കൂ",
+app/products/[slug]/Detail.tsx:108 [c("Size", "വലിപ്പം"), p.size],
+app/products/[slug]/Detail.tsx:109 [c("Temperature", "താപനില"), p.temperature],
+app/products/[slug]/Detail.tsx:111 [c("Diet", "ആഹാരം"), p.diet?.[lang]],
+app/products/[slug]/Detail.tsx:125 <h2>{c("You may also like", "ഇതും നോക്കൂ")}</h2>
+components/Aquarium.tsx:141 ? c("Play aquarium", "വീഡിയോ പ്ലേ ചെയ്യൂ")
+components/Aquarium.tsx:142 : c("Pause aquarium", "വീഡിയോ നിർത്തൂ")
+components/Shop.tsx:51 c("Courier Box", "കൊറിയർ ബോക്സ്") +
+components/Shop.tsx:72 ? c("Unavailable", "ലഭ്യമല്ല")
+components/Shop.tsx:75 : c("Ask price", "വില ചോദിക്കൂ")}
+components/Shop.tsx:80 {items[p.id] ? c("View box", "ബോക്സ് കാണൂ") : c("Add to box", "ചേർക്കൂ")}
+components/Shop.tsx:83 aria-label={c("Ask on WhatsApp", "വാട്സാപ്പിൽ ചോദിക്കൂ")}
+components/Shop.tsx:89 "നമസ്കാരം, " + p.name[lang] + " ലഭ്യമാണോ?",
+components/Shop.tsx:230 "ഫോൺ നമ്പർ പരിശോധിക്കുക അല്ലെങ്കിൽ ഒഴിവാക്കുക.",
+components/Shop.tsx:260 "സേവനം താൽക്കാലികമായി ലഭ്യമല്ല. റഫറൻസ് പരിശോധിക്കുക.",
+components/Shop.tsx:269 "അഞ്ച് മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
+components/Shop.tsx:278 "ലഭ്യത മാറി. എണ്ണം പരിശോധിക്കുക.",
+components/Shop.tsx:288 "റഫറൻസ് നമ്പർ പരിശോധിക്കുക.",
+components/Shop.tsx:309 "റഫറൻസും ലഭ്യതയും പരിശോധിക്കൂ.",
+components/Shop.tsx:320 "നമസ്കാരം, വിലയും ലഭ്യതയും അറിയിക്കാമോ?",
+components/Shop.tsx:334 aria-label={c("Courier Box", "കൊറിയർ ബോക്സ്")}
+components/Shop.tsx:337 <h3>{c("Courier Box", "കൊറിയർ ബോക്സ്")}</h3>
+components/Shop.tsx:340 aria-label={c("Close", "അടയ്ക്കുക")}
+components/Shop.tsx:351 {c("Browse fish", "മത്സ്യങ്ങൾ കാണൂ")}
+components/Shop.tsx:370 ? c("Unavailable", "ലഭ്യമല്ല")
+components/Shop.tsx:371 : c("Available units", "ലഭ്യമായ എണ്ണം") +
+components/Shop.tsx:378 aria-label={c("Decrease", "കുറയ്ക്കുക")}
+components/Shop.tsx:387 aria-label={c("Increase", "കൂട്ടുക")}
+components/Shop.tsx:395 aria-label={c("Remove", "ഒഴിവാക്കുക")}
+components/Shop.tsx:413 {c("Clear box", "എല്ലാം നീക്കൂ")}
+components/Shop.tsx:418 {c("Subtotal before shipping", "കൊറിയർ ചാർജ് ഒഴികെ")} ₹
+components/Shop.tsx:424 {c("Delivery PIN or district", "പിൻകോഡ് അല്ലെങ്കിൽ ജില്ല")}
+components/Shop.tsx:438 {c("Name (optional)", "പേര് (ഐച്ഛികം)")}
+components/Shop.tsx:453 "ഫോൺ നമ്പർ (ഐച്ഛികം)",
+components/Shop.tsx:473 "ലഭ്യമല്ലാത്തവ ഒഴിവാക്കൂ.",
+components/Shop.tsx:479 {c("Enquire on WhatsApp", "വാട്സാപ്പിൽ ചോദിക്കൂ")}
+components/Shop.tsx:487 {c("Create tracked request", "അപേക്ഷ രജിസ്റ്റർ ചെയ്യൂ")}
+components/Shop.tsx:497 {c("Track a request", "അപേക്ഷയുടെ സ്ഥിതി")}
+components/Shop.tsx:499 placeholder={c("Reference code", "റഫറൻസ് നമ്പർ")}
+components/Shop.tsx:510 {c("Check status", "സ്ഥിതി അറിയൂ")} →
+components/Shop.tsx:520 ["ലഭിച്ചു", "സ്ഥിരീകരിച്ചു", "പാക്ക് ചെയ്തു", "അയച്ചു", "എത്തി", "റദ്ദാക്കി"][
+components/Shop.tsx:538 "റഫറൻസ് തിരഞ്ഞെടുത്ത് പകർത്തുക.",
+components/Shop.tsx:545 ? c("Copied", "പകർത്തി")
+components/Shop.tsx:546 : c("Copy reference", "റഫറൻസ് പകർത്തുക")}
+components/Shop.tsx:559 {c("Forget reference", "റഫറൻസ് നീക്കുക")}
+components/Shop.tsx:564 {c("Courier reference", "കൊറിയർ നമ്പർ")} · {order.tracking}
+components/Shop.tsx:569 {c("Shipping included", "കൊറിയർ ചാർജ് ഉൾപ്പെടെ")} ₹
+components/Shop.tsx:577 ? c("Refunded", "പണം തിരികെ നൽകി")
+components/Shop.tsx:579 ? c("Paid", "പണം ലഭിച്ചു")
+components/Shop.tsx:600 {c("Pay online", "ഓൺലൈനായി അടയ്ക്കൂ")}
 components/More.tsx:19 <h2>{c("Why shop with us?", "എന്തുകൊണ്ട് ഞങ്ങളുടെ ഫാം?")}</h2>
 components/More.tsx:24 {c("Follow the farm on Instagram", "ഇൻസ്റ്റഗ്രാമിൽ പിന്തുടരൂ")}
 components/More.tsx:28 <h3>{c("Talk to the breeder", "ഫാമുമായി സംസാരിക്കൂ")}</h3>
@@ -75,57 +126,8 @@ components/More.tsx:97 <small>{c("Aquarium notes", "അക്വേറിയം 
 components/More.tsx:101 aria-label={c("Previous tip", "മുൻ നിർദേശം")}
 components/More.tsx:108 aria-label={c("Next tip", "അടുത്ത നിർദേശം")}
 components/More.tsx:116 <h2>{c("Common questions", "പതിവ് ചോദ്യങ്ങൾ")}</h2>
-components/Shop.tsx:50 c("Courier Box", "കൊറിയർ ബോക്സ്") +
-components/Shop.tsx:71 ? c("Unavailable", "ലഭ്യമല്ല")
-components/Shop.tsx:74 : c("Ask price", "വില ചോദിക്കൂ")}
-components/Shop.tsx:79 {items[p.id] ? c("View box", "ബോക്സ് കാണൂ") : c("Add to box", "ചേർക്കൂ")}
-components/Shop.tsx:82 aria-label={c("Ask on WhatsApp", "വാട്സാപ്പിൽ ചോദിക്കൂ")}
-components/Shop.tsx:88 "നമസ്കാരം, " + p.name[lang] + " ലഭ്യമാണോ?",
-components/Shop.tsx:213 "സേവനം താൽക്കാലികമായി ലഭ്യമല്ല. റഫറൻസ് പരിശോധിക്കുക.",
-components/Shop.tsx:222 "അഞ്ച് മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
-components/Shop.tsx:239 "റഫറൻസും ലഭ്യതയും പരിശോധിക്കൂ.",
-components/Shop.tsx:250 "നമസ്കാരം, വിലയും ലഭ്യതയും അറിയിക്കാമോ?",
-components/Shop.tsx:264 aria-label={c("Courier Box", "കൊറിയർ ബോക്സ്")}
-components/Shop.tsx:267 <h3>{c("Courier Box", "കൊറിയർ ബോക്സ്")}</h3>
-components/Shop.tsx:270 aria-label={c("Close", "അടയ്ക്കുക")}
-components/Shop.tsx:281 {c("Browse fish", "മത്സ്യങ്ങൾ കാണൂ")}
-components/Shop.tsx:298 aria-label={c("Decrease", "കുറയ്ക്കുക")}
-components/Shop.tsx:306 aria-label={c("Increase", "കൂട്ടുക")}
-components/Shop.tsx:314 aria-label={c("Remove", "ഒഴിവാക്കുക")}
-components/Shop.tsx:330 {c("Clear box", "എല്ലാം നീക്കൂ")}
-components/Shop.tsx:335 {c("Subtotal before shipping", "കൊറിയർ ചാർജ് ഒഴികെ")} ₹
-components/Shop.tsx:341 {c("Delivery PIN or district", "പിൻകോഡ് അല്ലെങ്കിൽ ജില്ല")}
-components/Shop.tsx:354 {c("Name (optional)", "പേര് (ഐച്ഛികം)")}
-components/Shop.tsx:367 "ഫോൺ നമ്പർ (ഐച്ഛികം)",
-components/Shop.tsx:385 "ലഭ്യമല്ലാത്തവ ഒഴിവാക്കൂ.",
-components/Shop.tsx:391 {c("Enquire on WhatsApp", "വാട്സാപ്പിൽ ചോദിക്കൂ")}
-components/Shop.tsx:399 {c("Create tracked request", "അപേക്ഷ രജിസ്റ്റർ ചെയ്യൂ")}
-components/Shop.tsx:409 {c("Track a request", "അപേക്ഷയുടെ സ്ഥിതി")}
-components/Shop.tsx:411 placeholder={c("Reference code", "റഫറൻസ് നമ്പർ")}
-components/Shop.tsx:420 {c("Check status", "സ്ഥിതി അറിയൂ")} →
-components/Shop.tsx:430 ["ലഭിച്ചു", "സ്ഥിരീകരിച്ചു", "പാക്ക് ചെയ്തു", "അയച്ചു", "എത്തി", "റദ്ദാക്കി"][
-components/Shop.tsx:443 ? c("Refunded", "പണം തിരികെ നൽകി")
-components/Shop.tsx:445 ? c("Paid", "പണം ലഭിച്ചു")
-components/Shop.tsx:463 {c("Pay online", "ഓൺലൈനായി അടയ്ക്കൂ")}
-components/Aquarium.tsx:124 ? c("Play aquarium", "വീഡിയോ പ്ലേ ചെയ്യൂ")
-components/Aquarium.tsx:125 : c("Pause aquarium", "വീഡിയോ നിർത്തൂ")
+components/layout/LanguageToggle.tsx:17 aria-label={lang === "ml" ? "ഭാഷ തിരഞ്ഞെടുക്കുക" : "Choose language"}
 components/layout/LanguageToggle.tsx:50 മല
-lib/shop.ts:80 titleml: "നിങ്ങളുടെ സ്വന്തം",
-lib/shop.ts:82 accentml: "കുഞ്ഞുകടൽ.",
-lib/shop.ts:86 "തൃശ്ശൂരിലെ ഞങ്ങളുടെ ഫാമിൽ വളർത്തുന്ന അലങ്കാര മത്സ്യങ്ങളെയും ശുദ്ധജല ചെമ്മീനുകളെയും പരിചയപ്പെടൂ. കൊറിയർ സൗകര്യം ലഭ്യമാണ്.",
-lib/shop.ts:90 "തൃശ്ശൂർ നൂലുവള്ളിയിൽ ഞങ്ങൾ അലങ്കാര മത്സ്യങ്ങളെയും ചെമ്മീനുകളെയും വളർത്തുന്നു. നിങ്ങളുടെ അക്വേറിയത്തിന് അനുയോജ്യമായ ഇനം കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.",
-lib/shop.ts:93 shippingml: "കൊറിയർ സൗകര്യം അറിയാൻ നിങ്ങളുടെ പിൻകോഡ് അയക്കൂ.",
-lib/config.ts:10 ml: "മിഥുല ഫാം ഹട്ട്",
-lib/config.ts:14 ml: "അലങ്കാര മത്സ്യ ഫാം & ലൈവ് ബ്രീഡർ",
-lib/config.ts:18 ml: "കേരളത്തിൽ ശ്രദ്ധയോടെ വളർത്തുന്ന ശുദ്ധ ഇനം മത്സ്യങ്ങൾ",
-lib/config.ts:72 label: { en: "Instagram Community", ml: "ഇൻസ്റ്റാഗ്രാം ഫോളോവേഴ്സ്" },
-lib/config.ts:77 label: { en: "YouTube Subscribers", ml: "യൂട്യൂബ് സബ്‌സ്ക്രൈബർമാർ" },
-lib/config.ts:82 label: { en: "Farm-Bred Strains", ml: "ഫാമിൽ തന്നെ ബ്രീഡ് ചെയ്തത്" },
-lib/config.ts:87 label: { en: "Courier Transit Care", ml: "ഓക്സിജൻ പായ്ക്കിംഗ് കൊറിയർ" },
-lib/utils.ts:14 return lang === "ml" ? "വില അറിയാൻ ചോദിക്കൂ" : "Ask price";
-lib/utils.ts:21 ? "ജോഡിക്ക്"
-lib/utils.ts:23 ? "ഒന്നിന്"
-lib/utils.ts:25 ? "ട്രിയോക്ക്"
 lib/whatsapp.ts:24 return `നമസ്കാരം Midhula Farm Hut, എനിക്ക് "${productName}" വാങ്ങാൻ താല്പര്യമുണ്ട്. ഇത് ഇപ്പോൾ ലഭ്യമാണോ? കൊറിയർ അയക്കാൻ സാധിക്കുമോ?`;
 lib/whatsapp.ts:35 return `നമസ്കാരം Midhula Farm Hut, നിങ്ങളുടെ ഫാമിലെ ലഭ്യമായ മത്സ്യങ്ങളെയും കൊറിയർ ഷിപ്പിംഗിനെയും കുറിച്ച് അറിയാൻ താല്പര്യമുണ്ട്.`;
 lib/whatsapp.ts:49 return `നമസ്കാരം Midhula Farm Hut, എനിക്ക് ${categoryName} ശേഖരത്തെക്കുറിച്ച് കൂടുതൽ വിവരങ്ങളും ലഭ്യതയും അറിയണം.`;
@@ -133,6 +135,22 @@ lib/whatsapp.ts:69 (lang === "ml" ? "സ്ഥലം നൽകിയിട്ട
 lib/whatsapp.ts:73 let msg = `നമസ്കാരം Midhula Farm Hut, താഴെ പറയുന്ന അലങ്കാര ജീവികൾ ഓർഡർ ചെയ്യാൻ താല്പര്യപ്പെടുന്നു:\n\n`;
 lib/whatsapp.ts:78 msg += `\n📍 ഡെലിവറി പിൻകോഡ് / സ്ഥലം: ${cleanPincode}\n`;
 lib/whatsapp.ts:79 msg += `\nദയവായി ഇതിന്റെ ലഭ്യതയും, ആകെ തുകയും, കൊറിയർ അയക്കുന്ന ദിവസവും അറിയിക്കാമോ?`;
+lib/utils.ts:14 return lang === "ml" ? "വില അറിയാൻ ചോദിക്കൂ" : "Ask price";
+lib/utils.ts:21 ? "ജോഡിക്ക്"
+lib/utils.ts:23 ? "ഒന്നിന്"
+lib/utils.ts:25 ? "ട്രിയോക്ക്"
+lib/config.ts:10 ml: "മിഥുല ഫാം ഹട്ട്",
+lib/config.ts:14 ml: "അലങ്കാര മത്സ്യ ഫാം & ലൈവ് ബ്രീഡർ",
+lib/config.ts:18 ml: "കേരളത്തിൽ ശ്രദ്ധയോടെ വളർത്തുന്ന ശുദ്ധ ഇനം മത്സ്യങ്ങൾ",
+lib/config.ts:72 label: { en: "Instagram Community", ml: "ഇൻസ്റ്റാഗ്രാം ഫോളോവേഴ്സ്" },
+lib/config.ts:77 label: { en: "YouTube Subscribers", ml: "യൂട്യൂബ് സബ്‌സ്ക്രൈബർമാർ" },
+lib/config.ts:82 label: { en: "Farm-Bred Strains", ml: "ഫാമിൽ തന്നെ ബ്രീഡ് ചെയ്തത്" },
+lib/config.ts:87 label: { en: "Courier Transit Care", ml: "ഓക്സിജൻ പായ്ക്കിംഗ് കൊറിയർ" },
+lib/shop.ts:80 titleml: "നിങ്ങളുടെ സ്വന്തം",
+lib/shop.ts:82 accentml: "കുഞ്ഞുകടൽ.",
+lib/shop.ts:86 "തൃശ്ശൂരിലെ ഞങ്ങളുടെ ഫാമിൽ വളർത്തുന്ന അലങ്കാര മത്സ്യങ്ങളെയും ശുദ്ധജല ചെമ്മീനുകളെയും പരിചയപ്പെടൂ. കൊറിയർ സൗകര്യം ലഭ്യമാണ്.",
+lib/shop.ts:90 "തൃശ്ശൂർ നൂലുവള്ളിയിൽ ഞങ്ങൾ അലങ്കാര മത്സ്യങ്ങളെയും ചെമ്മീനുകളെയും വളർത്തുന്നു. നിങ്ങളുടെ അക്വേറിയത്തിന് അനുയോജ്യമായ ഇനം കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.",
+lib/shop.ts:93 shippingml: "കൊറിയർ സൗകര്യം അറിയാൻ നിങ്ങളുടെ പിൻകോഡ് അയക്കൂ.",
 lib/i18n/ml.ts:7 locationShort: "നൂലുവള്ളി, തൃശൂർ, കേരളം", // ML: needs native review
 lib/i18n/ml.ts:8 orderOnWhatsApp: "വാട്സാപ്പിൽ ഓർഡർ ചെയ്യൂ", // ML: needs native review
 lib/i18n/ml.ts:9 browseFish: "മത്സ്യങ്ങൾ കാണൂ", // ML: needs native review
@@ -274,10 +292,6 @@ lib/i18n/ml.ts:201 hours: "സമയം: തിങ്കൾ - ശനി (കൊ�
 lib/i18n/ml.ts:202 builtWith: "മിഥുല ഫാം ഹട്ടിനായുള്ള ഔദ്യോഗിക വെബ്‌സൈറ്റ് മാതൃക", // ML: needs native review
 lib/i18n/ml.ts:205 askPrice: "വില വാട്സാപ്പിൽ ചോദിക്കൂ", // ML: needs native review
 lib/i18n/ml.ts:206 confirmShipping: "ഷിപ്പിംഗ് സൗകര്യം കൊറിയർ ലഭ്യതയനുസരിച്ച്", // ML: needs native review
-data/testimonials.ts:23 ml: 'കൊറിയർ അയച്ച് 24 മണിക്കൂറിനുള്ളിൽ എറണാകുളത്ത് മീനുകൾ ലഭിച്ചു. ഓക്സിജൻ പായ്ക്കിംഗ് വളരെ മികച്ചതായിരുന്നു. രണ്ടു മണിക്കൂറിനുള്ളിൽ തന്നെ മീനുകൾ തീറ്റയെടുത്തു തുടങ്ങി.', // ML: needs native review
-data/testimonials.ts:36 ml: 'ഫയർ റെഡ് ചെറി ഷ്രിമ്പുകൾക്ക് നല്ല കടും നിറമുണ്ട്. പ്ലാന്റഡ് ടാങ്കിൽ വളരെ ആക്ടീവാണ്. എങ്ങനെ ടാങ്കിലേക്ക് മാറ്റണം എന്ന് വാട്സാപ്പിൽ കൃത്യമായി പറഞ്ഞു തന്നു.', // ML: needs native review
-data/testimonials.ts:49 ml: 'നൂലുവള്ളിയിലെ ഫാം നേരിട്ട് പോയി കണ്ടിരുന്നു. സ്വാഭാവിക അന്തരീക്ഷത്തിലുള്ള ബ്രീഡിംഗ് ടബ്ബുകൾ കണ്ടപ്പോൾ തന്നെ മനസ്സിലായി മീനുകളുടെ കരുത്തിന്റെ രഹസ്യം.', // ML: needs native review
-data/testimonials.ts:62 ml: 'തെർമോകോൾ പായ്ക്കിംഗ് വഴി സുരക്ഷിതമായി എത്തി. ബോക്സ് തുറക്കുമ്പോഴും വെള്ളത്തിന് സുഖകരമായ തണുപ്പുണ്ടായിരുന്നു. ബ്ലൂ ഡ്രാഗൺ ഇനം ശരിക്കും ഒന്നാന്തരം.', // ML: needs native review
 data/products.ts:43 ml: 'ഡംബോ ഇയർ റെഡ് ടെയിൽ ഗപ്പി (ജോഡി)', // ML: needs native review
 data/products.ts:47 ml: 'വലിയ ചിറകുകളും കടും ചുവപ്പ് വാലുമുള്ള മനോഹരമായ ഡംബോ ഇയർ ഗപ്പി ജോഡി. മികച്ച ബ്രീഡിംഗ് ക്വാളിറ്റി.', // ML: needs native review
 data/products.ts:64 ml: 'ലൈവ് മോയിന, ആർട്ടീമിയ, മൈക്രോ പെല്ലറ്റുകൾ.', // ML: needs native review
@@ -318,3 +332,7 @@ data/products.ts:339 ml: 'വൈറ്റ് ഗോസ്റ്റ് ക്ര�
 data/products.ts:343 ml: 'വെണ്ണക്കല്ല് പോലെയുള്ള വെളുത്ത നിറമുള്ള അപൂർവ്വയിനം വൈറ്റ് ഗോസ്റ്റ് ക്രേഫിഷ്.', // ML: needs native review
 data/products.ts:360 ml: 'ആൽഗ വേഫറുകൾ, സിങ്കിംഗ് പെല്ലറ്റുകൾ.', // ML: needs native review
 data/products.ts:364 ml: 'മുകളിൽ നല്ല അടപ്പുള്ള അക്വേറിയങ്ങളിൽ സൂക്ഷിക്കുക.', // ML: needs native review
+data/testimonials.ts:23 ml: 'കൊറിയർ അയച്ച് 24 മണിക്കൂറിനുള്ളിൽ എറണാകുളത്ത് മീനുകൾ ലഭിച്ചു. ഓക്സിജൻ പായ്ക്കിംഗ് വളരെ മികച്ചതായിരുന്നു. രണ്ടു മണിക്കൂറിനുള്ളിൽ തന്നെ മീനുകൾ തീറ്റയെടുത്തു തുടങ്ങി.', // ML: needs native review
+data/testimonials.ts:36 ml: 'ഫയർ റെഡ് ചെറി ഷ്രിമ്പുകൾക്ക് നല്ല കടും നിറമുണ്ട്. പ്ലാന്റഡ് ടാങ്കിൽ വളരെ ആക്ടീവാണ്. എങ്ങനെ ടാങ്കിലേക്ക് മാറ്റണം എന്ന് വാട്സാപ്പിൽ കൃത്യമായി പറഞ്ഞു തന്നു.', // ML: needs native review
+data/testimonials.ts:49 ml: 'നൂലുവള്ളിയിലെ ഫാം നേരിട്ട് പോയി കണ്ടിരുന്നു. സ്വാഭാവിക അന്തരീക്ഷത്തിലുള്ള ബ്രീഡിംഗ് ടബ്ബുകൾ കണ്ടപ്പോൾ തന്നെ മനസ്സിലായി മീനുകളുടെ കരുത്തിന്റെ രഹസ്യം.', // ML: needs native review
+data/testimonials.ts:62 ml: 'തെർമോകോൾ പായ്ക്കിംഗ് വഴി സുരക്ഷിതമായി എത്തി. ബോക്സ് തുറക്കുമ്പോഴും വെള്ളത്തിന് സുഖകരമായ തണുപ്പുണ്ടായിരുന്നു. ബ്ലൂ ഡ്രാഗൺ ഇനം ശരിക്കും ഒന്നാന്തരം.', // ML: needs native review

@@ -61,9 +61,17 @@ const colors = [
   "#cee06c",
 ];
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
+const farmCalendar = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+const dayKey = (iso: string) => farmCalendar.format(new Date(iso));
 const date = (value?: string) =>
   value
     ? new Date(value).toLocaleDateString("en-IN", {
+        timeZone: "Asia/Kolkata",
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -115,6 +123,23 @@ export default function Admin() {
   const [menu, expand] = useState(false);
   const [query, search] = useState("");
   const [filter, setFilter] = useState("");
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    // Keep a long-running dashboard aligned with the farm's business day.
+    const update = () =>
+      setNow((previous) =>
+        dayKey(new Date(previous).toISOString()) ===
+        dayKey(new Date().toISOString())
+          ? previous
+          : Date.now(),
+      );
+    const timer = setInterval(update, 30000);
+    window.addEventListener("focus", update);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", update);
+    };
+  }, []);
   const [period, setPeriod] = useState(30);
   const [changed, markChanged] = useState(false);
   const [notice, flash] = useState("");
@@ -171,7 +196,7 @@ export default function Admin() {
           body: JSON.stringify({ action: "revision" }),
           signal: cancel.signal,
         });
-        if (r.status === 401) {
+        if (r.status === 401 && !cancel.signal.aborted) {
           setData(undefined);
           open(undefined);
           return;
@@ -334,15 +359,24 @@ export default function Admin() {
           : p.categoryId === filter)),
   );
   const addKind = page === 3 ? "category" : page === 4 ? "customer" : "product";
+  // Group by the farm's calendar, independent of the device time zone.
+  const days = new Map<string, Order[]>();
+  for (const o of paid) {
+    const key = dayKey(o.paidAt!);
+    const bucket = days.get(key) ?? [];
+    bucket.push(o);
+    days.set(key, bucket);
+  }
+
   const series = Array.from({ length: period }, (_, i) => {
-    const day = new Date();
-    day.setDate(day.getDate() - period + 1 + i);
-    const sales = paid.filter(
-      (o) => new Date(o.paidAt!).toDateString() === day.toDateString(),
-    );
-    return { day: date(day.toISOString()), amount: revenue(sales), sales };
+    const iso = new Date(now - (period - 1 - i) * 86400000).toISOString();
+    const sales = days.get(dayKey(iso)) ?? [];
+    return { day: date(iso), amount: revenue(sales), sales };
   });
-  const sales = series.flatMap((d) => d.sales);
+  const sales = series
+    .flatMap((d) => d.sales)
+    .sort((a, b) => b.paidAt!.localeCompare(a.paidAt!));
+  const shippingTotal = sales.reduce((n, o) => n + (o.shipping || 0), 0);
   const max = Math.max(1, ...series.map((d) => d.amount));
   const empty = (text: string) => (
     <div className="blank">
@@ -504,7 +538,7 @@ export default function Admin() {
               <h1>{page === 0 ? "Farm overview" : pages[page]}</h1>
               <small>
                 <CalendarDays size={15} />
-                {date(new Date().toISOString())}
+                {date(new Date(now).toISOString())}
               </small>
             </div>
             {[0, 2, 3, 4].includes(page) && (
@@ -517,7 +551,11 @@ export default function Admin() {
               </button>
             )}
             {page === 5 && (
-              <button className="primary" onClick={() => exportSales(sales)}>
+              <button
+                className="primary"
+                disabled={!sales.length}
+                onClick={() => exportSales(sales)}
+              >
                 <Download size={16} />
                 Export CSV
               </button>
@@ -718,7 +756,27 @@ export default function Admin() {
                 </select>
               </div>
               <strong className="total">{money(revenue(sales))}</strong>
-              <small>{sales.length} verified payments</small>
+              <small>
+                {sales.length} verified payments · India time · Full refunds
+                excluded
+              </small>
+              <div className="breakdown">
+                {[
+                  ["Merchandise", money(revenue(sales) - shippingTotal)],
+                  ["Shipping", money(shippingTotal)],
+                  [
+                    "Average order",
+                    sales.length
+                      ? money(Math.round(revenue(sales) / sales.length))
+                      : "—",
+                  ],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <small>{label}</small>
+                    <b>{value}</b>
+                  </div>
+                ))}
+              </div>
               <div className="histogram">
                 {series.map((d) => (
                   <div
@@ -734,6 +792,7 @@ export default function Admin() {
                 <small>{series[0].day}</small>
                 <small>Today</small>
               </div>
+              {!sales.length && <p>No verified payments for this period.</p>}
               {sales.map((o) => (
                 <button
                   className="productRow"

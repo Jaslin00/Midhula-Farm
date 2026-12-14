@@ -24,10 +24,22 @@ export default function Aquarium() {
       }
     ).connection;
     let visible = false,
-      manual = false;
+      manual = false,
+      userPlay = false,
+      ready = false;
+    let timer = 0;
+    const release = () => {
+      ready = true;
+      update();
+    };
+    const schedule = () => {
+      timer = window.setTimeout(release, 450);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
     function update() {
       const disabled = motion.matches || connection?.saveData;
-      if (disabled && !manual) {
+      if (disabled && !userPlay) {
         video.pause();
         delete video.dataset.ready;
         if (video.hasAttribute("src")) {
@@ -37,7 +49,7 @@ export default function Aquarium() {
         pause(true);
         return;
       }
-      if (!visible || document.hidden || (manual && video.paused)) {
+      if (!visible || document.hidden || manual || (!ready && !userPlay)) {
         video.pause();
         return;
       }
@@ -52,14 +64,16 @@ export default function Aquarium() {
       video.play().catch(() => pause(true));
     }
     function preference() {
-      manual = false;
+      userPlay = false;
       update();
     }
     function toggle() {
       if (video.paused) {
+        userPlay = true;
         manual = false;
         start();
       } else {
+        userPlay = false;
         manual = true;
         video.pause();
       }
@@ -75,6 +89,8 @@ export default function Aquarium() {
     connection?.addEventListener("change", preference);
     document.addEventListener("visibilitychange", update);
     return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", schedule);
       io.disconnect();
       button.removeEventListener("click", toggle);
       motion.removeEventListener("change", preference);
@@ -108,6 +124,7 @@ export default function Aquarium() {
           }}
           onPause={() => pause(true)}
           onError={() => {
+            if (!ref.current?.hasAttribute("src")) return;
             if (ref.current) delete ref.current.dataset.ready;
             fail(true);
             pause(true);

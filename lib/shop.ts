@@ -1,4 +1,4 @@
-import { PRODUCTS } from "@/data/products";
+import type { PRODUCTS } from "@/data/products";
 export const photos = [
   "guppy",
   "red-guppy",
@@ -36,7 +36,7 @@ export type RequestRecord = {
   payment: string;
   tracking: string;
 };
-export function readBasket(value: unknown, products = PRODUCTS) {
+export function readBasket(value: unknown, products: typeof PRODUCTS) {
   const valid: Basket = {};
   if (value && typeof value === "object") {
     for (const p of products) {

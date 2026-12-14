@@ -838,3 +838,22 @@
     line-height: 2;
   }
 }
+.farmAdmin .breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.farmAdmin .breakdown div {
+  background: #eef8f4;
+  color: #103f38;
+  padding: 15px;
+  border-radius: 14px;
+}
+.farmAdmin .breakdown b {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
