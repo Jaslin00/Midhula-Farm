@@ -44,7 +44,7 @@ const business = {
   },
   sameAs: ["https://www.instagram.com/midhula_farm_hut/"],
 };
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
@@ -55,7 +55,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
         <LanguageProvider>
-          <Shop catalog={storefront()}>{children}</Shop>
+          <Shop catalog={await storefront()}>{children}</Shop>
         </LanguageProvider>
       </body>
     </html>

@@ -6,7 +6,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const PRODUCTS = storefront().products;
+  const PRODUCTS = (await storefront()).products;
   const i = PRODUCTS.findIndex((p) => p.slug === slug);
   if (i < 0) return {};
   const p = PRODUCTS[i];
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const PRODUCTS = storefront().products;
+  const PRODUCTS = (await storefront()).products;
   const i = PRODUCTS.findIndex((p) => p.slug === slug);
   if (i < 0) notFound();
   const p = PRODUCTS[i];

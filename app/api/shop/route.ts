@@ -1,3 +1,4 @@
+import { BlobError, BlobPreconditionFailedError } from "@vercel/blob";
 import { randomUUID, createHash, timingSafeEqual } from "node:crypto";
 import {
   database,
@@ -48,6 +49,12 @@ function receipt(order: Order) {
   };
 }
 function storageError(error: unknown) {
+  if (error instanceof BlobPreconditionFailedError)
+    return fail("Shop changed. Refresh and retry.", 409);
+  if (error instanceof BlobError) {
+    console.error("Shop storage unavailable", error.name);
+    return fail("Shop storage unavailable. Please try again.", 503);
+  }
   if (
     !(error instanceof Error) ||
     !("code" in error) ||
@@ -64,16 +71,16 @@ function storageError(error: unknown) {
     503,
   );
 }
-export function GET() {
+export async function GET() {
   try {
-    return readStock();
+    return await readStock();
   } catch (error) {
     return storageError(error);
   }
 }
-function readStock() {
+async function readStock() {
   if (!process.env.SHOP_ADMIN_KEY) return reply({ stock: {}, enabled: false });
-  const db = database();
+  const db = await database();
   try {
     return reply({
       enabled: true,
@@ -85,7 +92,7 @@ function readStock() {
       ),
     });
   } finally {
-    db.close();
+    await db.close();
   }
 }
 export async function POST(req: Request) {
@@ -144,7 +151,7 @@ async function handle(req: Request) {
     (!body.items || typeof body.items !== "object" || Array.isArray(body.items))
   )
     return fail("Invalid basket");
-  const db = database();
+  const db = await database();
   try {
     if (throttled(db, req, action))
       return fail("Too many attempts. Try again in five minutes.", 429);
@@ -525,6 +532,6 @@ async function handle(req: Request) {
     commit(db);
     return reply(snapshot(db));
   } finally {
-    db.close();
+    await db.close();
   }
 }

@@ -3,9 +3,15 @@ import { Catalog, Customer, Order, productImage } from "./shop";
 import { createHash, randomUUID } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
-export function database() {
+import { get, put } from "@vercel/blob";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+function openDatabase(path: string) {
   const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as {
     DatabaseSync: new (path: string) => {
+      readonly isTransaction: boolean;
       exec: (sql: string) => void;
       close: () => void;
       prepare: (sql: string) => {
@@ -15,7 +21,7 @@ export function database() {
       };
     };
   };
-  const db = new DatabaseSync(process.env.SHOP_DB || "farm.sqlite");
+  const db = new DatabaseSync(path);
   try {
     db.exec(
       "PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS inventory (id TEXT PRIMARY KEY, data TEXT); CREATE TABLE IF NOT EXISTS requests (id TEXT PRIMARY KEY, data TEXT)",
@@ -32,7 +38,62 @@ export function database() {
     throw e;
   }
 }
-type DB = ReturnType<typeof database>;
+type DB = ReturnType<typeof openDatabase>;
+const objectName = "shop/v2.sqlite";
+
+// The demo uses a private, version-checked snapshot. Never share a writable
+// SQLite file across concurrent serverless requests or fall back to /tmp alone.
+export async function database() {
+  if (process.env.VERCEL_ENV !== "production")
+    return openDatabase(process.env.SHOP_DB || "farm.sqlite");
+
+  const source = await get(objectName, { access: "private", useCache: false });
+  if (source && (source.statusCode !== 200 || !source.blob.etag))
+    throw new Error("Missing shop snapshot version");
+  const dir = await mkdtemp(join(tmpdir(), "farm-"));
+  const path = join(dir, "db.sqlite");
+  const cleanup = () => rm(dir, { recursive: true, force: true });
+  try {
+    if (source) {
+      const bytes = await new Response(source.stream).arrayBuffer();
+      if (!bytes.byteLength) throw new Error("Empty shop snapshot");
+      await writeFile(path, new Uint8Array(bytes), { mode: 0o600 });
+    }
+    const db = openDatabase(path);
+    return {
+      prepare: db.prepare.bind(db),
+      exec: db.exec.bind(db),
+      get isTransaction() { return db.isTransaction; },
+      async close() {
+        try {
+          let dirty = false;
+          try {
+            // Validation failures may return with an uncommitted transaction.
+            if (db.isTransaction) db.exec("ROLLBACK");
+            dirty = Number(db.prepare("SELECT total_changes() AS n").get()?.n) > 0;
+          } finally {
+            // Closing the only handle checkpoints the SQLite write-ahead log.
+            db.close();
+          }
+          if (dirty) {
+            await put(objectName, await readFile(path), {
+              access: "private",
+              addRandomSuffix: false,
+              contentType: "application/octet-stream",
+              ...(source ? { ifMatch: source.blob.etag, allowOverwrite: true }
+                         : { allowOverwrite: false }),
+            });
+          }
+        } finally {
+          await cleanup();
+        }
+      },
+    };
+  } catch (error) {
+    await cleanup();
+    throw error;
+  }
+}
 export function throttled(db: DB, req: Request, action: string) {
   const limits: Record<string, number> = { login: 10, request: 20, track: 120 };
   if (!Object.hasOwn(limits, action)) return false;
@@ -75,13 +136,13 @@ export function catalog(db: DB): Catalog {
   }
   return data;
 }
-export const storefront = cache(function storefront() {
+export const storefront = cache(async function storefront() {
   if (!process.env.SHOP_ADMIN_KEY) return defaults();
-  const db = database();
+  const db = await database();
   try {
     return catalog(db);
   } finally {
-    db.close();
+    await db.close();
   }
 });
 export function snapshot(db: DB, requestId?: string) {
