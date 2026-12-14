@@ -3,7 +3,7 @@ import { Catalog, Customer, Order, productImage } from "./shop";
 import { createHash, randomUUID } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { get, put } from "@vercel/blob";
+import { get, head, put, BlobNotFoundError } from "@vercel/blob";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -43,12 +43,20 @@ const objectName = "shop/v2.sqlite";
 
 // The demo uses a private, version-checked snapshot. Never share a writable
 // SQLite file across concurrent serverless requests or fall back to /tmp alone.
-export async function database() {
+export async function database(writable = false) {
   if (process.env.VERCEL_ENV !== "production")
     return openDatabase(process.env.SHOP_DB || "farm.sqlite");
 
+  // Capture the API's canonical ETag before reading. A concurrent update
+  // between head and put will reject the write, even if it precedes get.
+  const version = writable
+    ? await head(objectName).catch((error) => {
+        if (error instanceof BlobNotFoundError) return null;
+        throw error;
+      })
+    : null;
   const source = await get(objectName, { access: "private", useCache: false });
-  if (source && (source.statusCode !== 200 || !source.blob.etag))
+  if ((source && source.statusCode !== 200) || (version && (!source || !version.etag)))
     throw new Error("Missing shop snapshot version");
   const dir = await mkdtemp(join(tmpdir(), "farm-"));
   const path = join(dir, "db.sqlite");
@@ -76,11 +84,12 @@ export async function database() {
             db.close();
           }
           if (dirty) {
+            if (!writable) throw new Error("Read-only shop snapshot");
             await put(objectName, await readFile(path), {
               access: "private",
               addRandomSuffix: false,
               contentType: "application/octet-stream",
-              ...(source ? { ifMatch: source.blob.etag, allowOverwrite: true }
+              ...(version ? { ifMatch: version.etag, allowOverwrite: true }
                          : { allowOverwrite: false }),
             });
           }

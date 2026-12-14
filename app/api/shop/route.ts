@@ -151,7 +151,7 @@ async function handle(req: Request) {
     (!body.items || typeof body.items !== "object" || Array.isArray(body.items))
   )
     return fail("Invalid basket");
-  const db = await database();
+  const db = await database(true);
   try {
     if (throttled(db, req, action))
       return fail("Too many attempts. Try again in five minutes.", 429);
