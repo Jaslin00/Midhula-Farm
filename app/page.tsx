@@ -180,6 +180,7 @@ export default function Page() {
   else if (filter === "recent")
     filtered.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
   else filtered.sort((a, b) => Number(b.featured) - Number(a.featured));
+  const showTools = expanded || PRODUCTS.length <= 4;
   function choose(id: string) {
     select(id);
     search("");
@@ -325,25 +326,29 @@ export default function Page() {
                 {labels[i]}
               </button>
             ))}
-            <button
-              aria-pressed={filter === "available"}
-              onClick={() => choose("available")}
-            >
-              {copy("In stock", "ലഭ്യമാണ്")}
-            </button>
-            <button
-              aria-pressed={filter === "saved"}
-              onClick={() => choose("saved")}
-            >
-              {copy("Saved", "സൂക്ഷിച്ചവ")} · {saved.length}
-            </button>
-            {!!recent.length && (
-              <button
-                aria-pressed={filter === "recent"}
-                onClick={() => choose("recent")}
-              >
-                {copy("Recently viewed", "അടുത്തിടെ കണ്ടവ")}
-              </button>
+            {showTools && (
+              <>
+                <button
+                  aria-pressed={filter === "available"}
+                  onClick={() => choose("available")}
+                >
+                  {copy("In stock", "ലഭ്യമാണ്")}
+                </button>
+                <button
+                  aria-pressed={filter === "saved"}
+                  onClick={() => choose("saved")}
+                >
+                  {copy("Saved", "സൂക്ഷിച്ചവ")} · {saved.length}
+                </button>
+                {!!recent.length && (
+                  <button
+                    aria-pressed={filter === "recent"}
+                    onClick={() => choose("recent")}
+                  >
+                    {copy("Recently viewed", "അടുത്തിടെ കണ്ടവ")}
+                  </button>
+                )}
+              </>
             )}
           </div>
           {!filtered.length && (
@@ -368,23 +373,31 @@ export default function Page() {
                   />
                   <strong>{p.name[lang]}</strong>
                 </a>
-                <button
-                  className="saveFish"
-                  aria-label={copy("Save ", "സൂക്ഷിക്കുക ") + p.name[lang]}
-                  aria-pressed={saved.includes(p.id)}
-                  onClick={() => favourite(p.id)}
-                >
-                  <Heart
-                    size={18}
-                    fill={saved.includes(p.id) ? "currentColor" : "none"}
-                  />
-                </button>
+                {showTools && (
+                  <button
+                    className="saveFish"
+                    aria-label={copy("Save ", "സൂക്ഷിക്കുക ") + p.name[lang]}
+                    aria-pressed={saved.includes(p.id)}
+                    onClick={() => favourite(p.id)}
+                  >
+                    <Heart
+                      size={18}
+                      fill={saved.includes(p.id) ? "currentColor" : "none"}
+                    />
+                  </button>
+                )}
                 <Buy p={p} />
               </article>
             ))}
           </div>
           {filtered.length > 4 && (
-            <button className="action mt-7" onClick={() => expand(!expanded)}>
+            <button className="action mt-7" onClick={() => {
+              if (expanded) {
+                select("all");
+                search("");
+              }
+              expand(!expanded);
+            }}>
               {expanded
                 ? copy("Show less", "ചുരുക്കുക")
                 : copy("View all", "എല്ലാം കാണൂ")}

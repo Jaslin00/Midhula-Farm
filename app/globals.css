@@ -1549,9 +1549,10 @@ details[open] svg {
   color: #486269;
 }
 @media (min-width: 761px) {
-  .card img {
-    aspect-ratio: 10/7;
-    object-fit: cover;
+  .gridfish .card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
   }
 }
 @media (prefers-reduced-motion: reduce) {
